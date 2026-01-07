@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adicionar Cliente</title>
+
+    <link rel="stylesheet" href="/css/cadastro.css" th:href="@{/css/cadastro.css}">
+    <link rel="stylesheet" href="/css/index.css" th:href="@{/css/index.css}">
+</head>
+<body>
+    <div id="menuLateralIndex" class="menuLateral">
+        <a href="javascript:void(0)" class="botaoFechar" onclick="funcionamentoIndex()">X</a>
+        <a href="/" th:href="@{/}">Início</a>
+        <a href="/clientes" th:href="@{/clientes}">Clientes</a>
+        <a href="#">Faturas</a>
+    </div>
+    <header>
+        <button class="botaoMenu" onclick="funcionamentoIndex()">☰</button>
+        <h1>Novo Cliente</h1>
+    </header>
+
+    <main>
+        <div class="caixaForm">
+            <h2>Preencha os dados</h2>
+            <form th:action="@{/clientes/salvar}" th:object="${cliente}" method="post" onsubmit="validarForm(event)">
+                <div class="campoGrupo">
+                    <label for="nome">Nome:</label>
+                    <input class="campoGrupo" type="text" id="nome" th:field="*{nome}" placeholder="Escreva o nome do cliente" required>
+                </div>
+                <div class="campoGrupo">
+                    <label for="sobreNome">Sobrenome:</label>
+                    <input class="campoGrupo" type="text" id="sobrenome" th:field="*{sobrenome}" placeholder="Escreva o sobrenome do cliente" required>
+                </div>
+                <div class="campoGrupo">
+                    <label for="idade">Idade:</label>
+                    <input class="campoGrupo" type="number" id="idade" th:field="*{idade}" placeholder="Digite a idade do cliente" required>
+                </div>
+                <div class="campoGrupo">
+                    <label for="cpf">CPF:</label>
+                    <input class="campoGrupo" type="text" id="cpf" th:field="*{cpf}" placeholder="Escreva o cpf do cliente" required>
+                </div>
+                <div class="campoGrupo">
+                    <label for="telefone">Telefone:</label>
+                    <input class="campoGrupo" type="text" id="telefone" th:field="*{telefone}" placeholder="Escreva o telefone do cliente" required>
+                </div>
+                <div class="campoGrupo">
+                    <label for="limite">Limite:</label>
+                    <input class="campoGrupo" type="number"step="0.01" id="limite" th:field="*{limite}" placeholder="Escreva o limite do cliente, padrão será 500">
+                </div>
+                <button type="submit" class="botaoSalvar">salvar Cliente</button>
+                <a href="clientes" class="botaoCancelar">Cancelar</a>
+            </form>
+        </div>
+    </main>
+
+    <script src="/js/cadastro.js" th:src="@{/js/cadastro.js}"></script>
+    <script src="/js/index.js" th:src="@{/js/index.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Meus Clientes</title>
+    <link rel="stylesheet" href="/css/clientes.css" th:href="@{/css/clientes.css}">
+    <link rel="stylesheet" href="/css/index.css" th:href="@{/css/index.css}">
+</head>
+<body>
+
+    <div id="menuLateralIndex" class="menuLateral">
+        <a href="javascript:void(0)" class="botaoFechar" onclick="funcionamentoIndex()">X</a>
+        <a href="/" th:href="@{/}">Início</a> 
+        <a href="/clientes" th:href="@{/clientes}">Clientes</a>
+        <a href="#">Faturas</a>
+    </div>
+
+    <header>
+        <button class="botaoMenu" onclick="funcionamentoIndex()">☰</button>
+        <h1>Clientes</h1>
+    </header>
+
+    <main>
+        
+        <div class="containerProcurar">
+            <input type="text" id="buscarIndex" placeholder="buscar cliente" th:value="${busca}">
+            <button onclick="buscarCliente()">Buscar</button>
+        </div>
+
+        <table class="tabela-clientes" th:if="${!listaClientes.empty}">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Telefone</th>
+                    <th>Débito</th>
+                    <th>Ações</th> 
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cliente : ${listaClientes}">
+                    <td th:text="${cliente.nome}">Nome</td>
+                    <td th:text="${cliente.telefone}">0000-0000</td>
+                    
+                    <td th:text="${'R$ ' + (cliente.debitoTotal != null ? cliente.debitoTotal : 0.0)}">R$ 0.00</td>
+            
+                    <td>
+                        <a th:href="@{/vendas/nova/{id}(id=${cliente.id})}" class="btn-venda">Vender</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="aviso-vazio" th:if="${listaClientes.empty}">
+            <p>Sem cliente cadastrado</p>
+        </div>
+
+        <div class="botoes-acao">
+            
+            <a href="/clientes/novo" class="btn-adicionar">Adicionar Cliente</a>
+
+            <a th:href="@{/clientes(page=${paginaAtual + 1}, busca=${busca})}" 
+                class="btn-proximo" 
+                th:if="${temProxima}">
+                >
+            </a>
+
+        </div>
+
+    </main>
+
+    <script src="/js/index.js" th:src="@{/js/index.js}"></script>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja App</title>
+    <link rel="stylesheet" href="/css/index.css" th:href="@{/css/index.css}">
+</head>
+<body>
+    <div id="menuLateralIndex" class="menuLateral">
+        <a href="javascript:void(0)" class="botaoFechar" onclick="funcionamentoIndex()">X</a>
+        <a href="/clientes" th:href="@{/clientes}">Clientes</a>
+        <a href="#">Faturas</a>
+        <a href="#">Configurar</a>
+    </div>
+
+    <header>
+        <button class="botaoMenu" onclick="funcionamentoIndex()">☰</button>
+        <h1>DRE LEE</h1>
+    </header>
+
+    <main>
+        
+    </main>
+    <footer>
+        <p> rua da loja, 123 - CENTRO - Palestina</p>
+    </footer>
+    <script scr="/js/index.js" th:src="@{/js/index.js}"></script>
+</body>
+</html>

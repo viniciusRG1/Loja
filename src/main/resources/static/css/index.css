@@ -1,0 +1,89 @@
+body{
+    margin: 0;
+    font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+header{
+    background-color: #333;
+    color:white;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.botaoMenu{
+    font-size:24px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: white;
+    margin-right: 20px;
+}
+
+.menuLateral{
+    height: 100%;
+    width: 0;
+    position: fixed;
+    z-index: 1;
+    top: 0;
+    left: 0;
+    background-color: #111;
+    overflow-x: hidden;
+    transition: 0.3s;
+    padding-top: 60px
+}
+
+.menuLateral a{
+    padding: 8px 8px 8px 32px;
+    text-decoration: none;
+    font-size:20px;
+    color: #818181;
+    display: block;
+    transition: 0.3s;
+}
+
+.menuLateral a:hover{
+    color: #f1f1f1;
+}
+
+.botaoFechar{
+    position: absolute;
+    top: 0;
+    right: 25px;
+    font-size: 36px;
+    margin-left: 50px;
+}
+
+main {
+    padding: 20px;
+    flex: 1;
+    text-align: center;
+}
+
+.containerProcurar{
+    margin-top: 20px;
+}
+
+.containerProcurar input{
+    padding: 10px;
+    width: 300px;
+    font-size: 16px;
+}
+
+.containerProcurar button{
+    padding: 10px 20px;
+    font-size:16px;
+    cursor: pointer;
+}
+
+footer{
+    background-color: #333;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: auto;
+}
+

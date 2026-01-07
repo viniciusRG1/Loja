@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nova Venda</title>
+    
+    <link rel="stylesheet" href="/css/cadastro.css">
+    <link rel="stylesheet" href="/css/index.css">
+    <link rel="stylesheet" href="/css/vendas.css">
+</head>
+<body>
+
+    <header class="header-venda">
+        <h1>Nova Venda</h1>
+        <h3>Cliente: <span th:text="${cliente.nome}">Nome</span></h3>
+        <input type="hidden" id="idCliente" th:value="${cliente.id}">
+    </header>
+
+    <main>
+        <div class="caixaForm caixa-larga">
+            
+            <h3>Adicionar Item</h3>
+            
+            <div class="campoGrupo">
+                <input type="text" id="itemNome" placeholder="Nome do Produto (Ex: Camisa)">
+            </div>
+
+            <div class="campoGrupo grupo-flex">
+                <input type="number" step="0.01" id="itemValor" placeholder="Valor (R$)" class="input-pequeno">
+                <input type="text" id="itemDesc" placeholder="Descrição (Opcional)" class="input-grande">
+            </div>
+
+            <button onclick="adicionarNaSacola()" class="btn-adicionar-item">Colocar na Sacola (+)</button>
+
+            <div class="area-sacola">
+                <h3>Itens na Sacola:</h3>
+                
+                <table class="tabela-itens">
+                    <thead>
+                        <tr>
+                            <th>Produto</th>
+                            <th>Descrição</th>
+                            <th>Valor</th>
+                            <th>Ação</th>
+                        </tr>
+                    </thead>
+                    <tbody id="listaItens">
+                        </tbody>
+                </table>
+                
+                <div class="total-box">Total: R$ <span id="valorTotalDisplay">0.00</span></div>
+
+                <button onclick="finalizarCompra()" class="botaoSalvar margem-top">FINALIZAR COMPRA</button>
+                <a href="/clientes" class="botaoCancelar">Cancelar</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="/js/vendas.js"></script>
+</body>
+</html>

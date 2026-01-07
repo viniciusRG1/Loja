@@ -1,0 +1,70 @@
+.header-venda {
+    background-color: #333;
+    color: white;
+    padding: 20px;
+    text-align: center;
+}
+
+.caixa-larga {
+    max-width: 800px !important;
+}
+
+.grupo-flex {
+    display: flex;
+    gap: 10px;
+}
+
+.input-pequeno { flex: 1; }
+.input-grande { flex: 2; }
+
+.btn-adicionar-item {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+    width: 100%;
+    margin-top: 5px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-adicionar-item:hover {
+    background-color: #0056b3;
+}
+
+.area-sacola {
+    margin-top: 30px;
+    border-top: 2px dashed #ccc;
+    padding-top: 20px;
+}
+
+.tabela-itens {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabela-itens th, .tabela-itens td {
+    border: 1px solid #ddd;
+    padding: 10px;
+    text-align: left;
+}
+
+.tabela-itens th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.total-box {
+    font-size: 20px;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 15px;
+    color: #28a745;
+}
+
+.margem-top {
+    margin-top: 20px;
+}
